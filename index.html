@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project URD — Detailed Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#0a0a0c;--bg2:#111115;--bg3:#18181e;
+--tx:#e8e6e0;--tx2:#9a9890;--tx3:#5c5a54;
+--ac:#c8a44e;--ac2:#e8c95e;--ac3:#a08030;
+--red:#c04838;--green:#3a9860;--blue:#4878b8;--purple:#8868c8;
+--mono:'JetBrains Mono',monospace;
+--serif:'Instrument Serif',Georgia,serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--mono);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.grain{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;opacity:.03;z-index:999;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.container{max-width:960px;margin:0 auto;padding:0 32px}
+header{padding:100px 0 60px;position:relative;overflow:hidden}
+header::before{content:'';position:absolute;top:-200px;left:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(200,164,78,0.05) 0%,transparent 70%);pointer-events:none}
+.tag{display:inline-block;padding:4px 12px;border:1px solid var(--ac3);color:var(--ac);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;opacity:0;animation:fadeIn .6s .2s forwards}
+h1{font-family:var(--serif);font-size:clamp(40px,6vw,64px);font-weight:400;line-height:1.1;letter-spacing:-1px;color:var(--tx);margin-bottom:12px;opacity:0;animation:fadeIn .6s .3s forwards}
+h1 em{font-style:italic;color:var(--ac)}
+.subtitle{font-size:14px;color:var(--tx2);max-width:640px;line-height:1.8;opacity:0;animation:fadeIn .6s .5s forwards}
+section{padding:56px 0;border-top:1px solid rgba(255,255,255,0.04)}
+h2{font-family:var(--serif);font-size:28px;font-weight:400;color:var(--tx);margin-bottom:6px}
+h2 span{color:var(--ac)}
+.section-sub{font-size:11px;color:var(--tx3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:36px}
+h3{font-size:12px;color:var(--ac);letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;margin-top:36px}
+
+/* Phase blocks */
+.phase{margin:0 0 48px;padding:28px 28px 24px;background:var(--bg2);border:1px solid rgba(255,255,255,0.04);border-radius:3px;position:relative;border-left:3px solid var(--bg3)}
+.phase.active{border-left-color:var(--ac)}
+.phase.done{border-left-color:var(--green)}
+.phase-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;flex-wrap:wrap;gap:8px}
+.phase-id{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.phase-id.gold{color:var(--ac)}
+.phase-id.green{color:var(--green)}
+.phase-id.blue{color:var(--blue)}
+.phase-id.purple{color:var(--purple)}
+.phase-id.red{color:var(--red)}
+.phase-date{font-size:11px;color:var(--tx3);letter-spacing:0.5px}
+.phase-title{font-family:var(--serif);font-size:22px;color:var(--tx);margin-bottom:8px;font-weight:400}
+.phase-desc{font-size:12px;color:var(--tx3);line-height:1.7;margin-bottom:16px;max-width:720px}
+
+/* Tasks */
+.tasks{display:flex;flex-direction:column;gap:2px}
+.task{display:grid;grid-template-columns:28px 1fr auto;align-items:center;padding:10px 14px;background:var(--bg);border-radius:2px;gap:10px}
+.task-check{width:16px;height:16px;border:1.5px solid var(--tx3);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+.task-check.done{border-color:var(--green);color:var(--green)}
+.task-check.next{border-color:var(--ac);color:var(--ac);background:rgba(200,164,78,0.08)}
+.task-text{font-size:12px;color:var(--tx2);line-height:1.5}
+.task-text strong{color:var(--tx);font-weight:500}
+.task-meta{font-size:10px;color:var(--tx3);text-align:right;white-space:nowrap}
+
+/* Milestones */
+.milestone{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;margin:12px 0;border:1px solid rgba(200,164,78,0.1);border-radius:3px;background:rgba(200,164,78,0.015)}
+.milestone-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.milestone-body{flex:1}
+.milestone-title{font-size:12px;font-weight:500;color:var(--ac);margin-bottom:2px}
+.milestone-desc{font-size:11px;color:var(--tx3);line-height:1.5}
+
+/* Revenue tracker */
+.rev{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);margin:16px 0}
+.rev-cell{background:var(--bg);padding:16px 18px}
+.rev-val{font-size:22px;font-weight:700;color:var(--ac2);font-variant-numeric:tabular-nums}
+.rev-val.money{color:var(--green)}
+.rev-label{font-size:10px;color:var(--tx3);margin-top:4px;letter-spacing:0.5px}
+
+/* Dependency graph */
+.dep{margin:20px 0;padding:20px;background:var(--bg);border:1px solid rgba(255,255,255,0.03);border-radius:2px}
+.dep-row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:11px}
+.dep-node{padding:4px 10px;border:1px solid rgba(255,255,255,0.08);border-radius:2px;color:var(--tx2);white-space:nowrap}
+.dep-node.crit{border-color:var(--ac3);color:var(--ac)}
+.dep-arrow{color:var(--tx3);font-size:10px}
+.dep-node.done{border-color:var(--green);color:var(--green)}
+
+/* Risk callout */
+.callout{padding:16px 20px;border-left:2px solid var(--red);background:rgba(192,72,56,0.03);margin:16px 0;font-size:12px;color:var(--tx2);line-height:1.6}
+.callout.info{border-left-color:var(--blue);background:rgba(72,120,184,0.03)}
+.callout.success{border-left-color:var(--green);background:rgba(58,152,96,0.03)}
+.callout strong{color:var(--tx);font-weight:500}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);margin:24px 0}
+.stat{background:var(--bg);padding:22px 20px}
+.stat-val{font-size:24px;font-weight:700;color:var(--ac2);font-family:var(--mono)}
+.stat-label{font-size:10px;color:var(--tx3);margin-top:4px;letter-spacing:0.5px}
+
+footer{padding:56px 0;border-top:1px solid rgba(255,255,255,0.04);text-align:center}
+footer p{font-size:11px;color:var(--tx3);letter-spacing:0.5px}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:640px){
+.rev{grid-template-columns:1fr}
+.task{grid-template-columns:24px 1fr;gap:8px}
+.task-meta{display:none}
+.phase-head{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="container">
+
+<header>
+<div class="tag">Detailed Roadmap v0.1</div>
+<h1>Project <em>URD</em> — Roadmap</h1>
+<p class="subtitle">From a single RTX 4070 Laptop to a $10B+ paradigm shift. Every phase, every task, every gate — with dates, costs, and kill conditions.</p>
+</header>
+
+<!-- ═══════════════════ OVERVIEW ═══════════════════ -->
+<section>
+<h2>Macro <span>timeline</span></h2>
+<div class="section-sub">Six phases across four years</div>
+
+<div class="stats">
+<div class="stat"><div class="stat-val">Phase 0</div><div class="stat-label">Ω validation — Mar-Apr 2026</div></div>
+<div class="stat"><div class="stat-val">Phase 1</div><div class="stat-label">Paper + prototype — May-Jul 2026</div></div>
+<div class="stat"><div class="stat-val">Phase 2</div><div class="stat-label">Revenue + seed — Aug 2026 - Mar 2027</div></div>
+<div class="stat"><div class="stat-val">Phase 3</div><div class="stat-label">Full-scale build — Q2 2027 - Q2 2028</div></div>
+<div class="stat"><div class="stat-val">Phase 4</div><div class="stat-label">Productization — Q3 2028 - Q2 2029</div></div>
+<div class="stat"><div class="stat-val">Phase 5</div><div class="stat-label">Exit — Q3 2029 - 2030</div></div>
+</div>
+
+<h3>Critical path dependency chain</h3>
+<div class="dep">
+<div class="dep-row">
+<span class="dep-node done">Ω-02a ✓</span>
+<span class="dep-arrow">→</span>
+<span class="dep-node crit">Ω-02b</span>
+<span class="dep-arrow">→</span>
+<span class="dep-node crit">Ω-02c ★</span>
+<span class="dep-arrow">→</span>
+<span class="dep-node">arxiv</span>
+<span class="dep-arrow">→</span>
+<span class="dep-node">consulting $</span>
+</div>
+<div class="dep-row">
+<span class="dep-node done">Ω-02a ✓</span>
+<span class="dep-arrow">→</span>
+<span class="dep-node crit">Ω-01 ★</span>
+<span class="dep-arrow">→</span>
+<span class="dep-node">Mini-URD</span>
+<span class="dep-arrow">→</span>
+<span class="dep-node">seed $1-5M</span>
+<span class="dep-arrow">→</span>
+<span class="dep-node crit">Full URD</span>
+</div>
+</div>
+</section>
+
+<!-- ═══════════════════ PHASE 0 ═══════════════════ -->
+<section>
+<h2>Phase <span>0</span> — Ω validation</h2>
+<div class="section-sub">March - April 2026 · $0 compute · Victus 16 only</div>
+
+<div class="phase active">
+<div class="phase-head">
+<div class="phase-id gold">Phase 0-A · Ω-02 — TT expressiveness</div>
+<div class="phase-date">Mar 23 – Apr 7, 2026</div>
+</div>
+<div class="phase-title">Does TT decomposition beat LoRA?</div>
+<div class="phase-desc">The single most important experiment in the entire project. If TT(χ=128) ≥ LoRA(same params) on real LLM FFN layers, URD's mathematical foundation is established and the arxiv paper can be drafted.</div>
+
+<div class="tasks">
+<div class="task"><div class="task-check done">✓</div><div class="task-text"><strong>Ω-02a</strong> — TT-SVD basics on synthetic matrices</div><div class="task-meta">30 sec · CPU</div></div>
+<div class="task"><div class="task-check next">→</div><div class="task-text"><strong>Ω-02b</strong> — Learned TT cores + GELU vs LoRA on synthetic FFN layers (d=512,1024,2048)</div><div class="task-meta">~5 min · GPU</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Ω-02c</strong> — Real Qwen2.5-7B FFN layers: extract activations from 5 layers (0, 7, 14, 21, 27), train TT(χ=32,64,128,256) vs LoRA(same params), measure cos similarity</div><div class="task-meta">30-60 min · GPU</div></div>
+</div>
+
+<div class="milestone">
+<div class="milestone-icon">⚑</div>
+<div class="milestone-body">
+<div class="milestone-title">Gate Ω-02: TT ≥ LoRA in mean_cos, majority of layers, χ=128</div>
+<div class="milestone-desc">PASS → Phase 0-B + arxiv draft. CONDITIONAL (TT ≈ LoRA) → try TT variants, proceed cautiously. FAIL → architecture redesign, switch Schema Library to LoRA Bank.</div>
+</div>
+</div>
+</div>
+
+<div class="phase">
+<div class="phase-head">
+<div class="phase-id gold">Phase 0-B · Ω-01 — Schema discovery</div>
+<div class="phase-date">Apr 1 – Apr 15, 2026</div>
+</div>
+<div class="phase-title">Can schemas be auto-discovered from FFN activations?</div>
+<div class="phase-desc">Feed 150+ QA pairs (8 schema types) to Qwen2.5-7B. Collect FFN activation vectors. K-means cluster. If clusters align with schema types (purity > 0.60), URD's training pipeline is viable.</div>
+
+<div class="tasks">
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Ω-01a</strong> — Build labeled QA dataset: entity_attribute, comparison, causal, mathematical, definition, temporal, transitive_chain, entity_category</div><div class="task-meta">1 hr · manual</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Ω-01b</strong> — Collect FFN activations for all QAs across 3 layers (mid-model focus)</div><div class="task-meta">1-2 hr · GPU</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Ω-01c</strong> — K-means clustering (k=5,8,12,20,50). Measure purity, silhouette, discovery rate against ground-truth schema labels</div><div class="task-meta">10 min · CPU</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Ω-01d</strong> — Per-cluster: learn TT cores from that cluster's FFN I/O pairs. Test on held-out QAs from same schema type</div><div class="task-meta">30 min · GPU</div></div>
+</div>
+
+<div class="milestone">
+<div class="milestone-icon">⚑</div>
+<div class="milestone-body">
+<div class="milestone-title">Gate Ω-01: Cluster purity > 0.60, discovery rate > 0.60 (5/8 types found)</div>
+<div class="milestone-desc">PASS → Mini-URD prototype. CONDITIONAL → hybrid auto+manual schema definition. FAIL → alternative signals (attention patterns, hidden state trajectories).</div>
+</div>
+</div>
+</div>
+
+<div class="callout success">
+<strong>Phase 0 exit condition:</strong> Ω-02 + Ω-01 both pass → URD's two core theses are validated. Total wall-clock: ~2-3 weeks. Total cost: $0. This is the highest-ROI experiment in the project.
+</div>
+</section>
+
+<!-- ═══════════════════ PHASE 1 ═══════════════════ -->
+<section>
+<h2>Phase <span>1</span> — Paper + prototype</h2>
+<div class="section-sub">May - July 2026 · $0-200 compute · Victus 16 + Colab Pro</div>
+
+<div class="phase">
+<div class="phase-head">
+<div class="phase-id green">Phase 1-A · arxiv paper</div>
+<div class="phase-date">May 1 – May 20, 2026</div>
+</div>
+<div class="phase-title">Publish: TT decomposition of LLM FFN layers</div>
+<div class="phase-desc">Self-contained paper with Ω-02 results. Title targeting: "Beyond LoRA: Tensor Train Decomposition for LLM Knowledge Compression." This paper is the business card that opens every door downstream.</div>
+
+<div class="tasks">
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Write</strong> — Introduction, related work (LoRA, MoE, pruning, quantization, TT-decomposition literature), method, experiments, results, discussion</div><div class="task-meta">7-10 days</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Reproduce</strong> — Run Ω-02c on 2-3 additional models (Mistral-7B, Phi-3, Gemma-2) for generality claims</div><div class="task-meta">2-3 days · GPU</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>GitHub repo</strong> — Clean code, reproduction scripts, pre-computed results, MIT license</div><div class="task-meta">2 days</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Submit</strong> — arxiv upload. Simultaneously post thread on X with key graph (compression ratio vs cos similarity)</div><div class="task-meta">1 day</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>HuggingFace</strong> — Upload TT-compressed model checkpoints to HF Hub with model cards</div><div class="task-meta">1 day</div></div>
+</div>
+
+<div class="milestone">
+<div class="milestone-icon">⚑</div>
+<div class="milestone-body">
+<div class="milestone-title">Milestone: arxiv paper live + GitHub + HF models published</div>
+<div class="milestone-desc">Success metric: >100 GitHub stars in first week, >50K impressions on X thread. These numbers validate community interest and open the consulting pipeline.</div>
+</div>
+</div>
+</div>
+
+<div class="phase">
+<div class="phase-head">
+<div class="phase-id green">Phase 1-B · Mini-URD prototype</div>
+<div class="phase-date">Jun 1 – Jul 15, 2026</div>
+</div>
+<div class="phase-title">32 schemas × 500 entities × minimal PCE</div>
+<div class="phase-desc">First end-to-end URD pipeline. Not production quality — proof that schema execution + binding lookup + composition produces correct answers. Must beat ALEPH Exp-13 (92% E2E) and handle implicit knowledge queries ALEPH cannot.</div>
+
+<div class="tasks">
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Schema Library v0.1</strong> — 32 TT schemas learned from Ω-01 clusters (top 32 by cluster size)</div><div class="task-meta">3-4 days</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Binding Store v0.1</strong> — 500 entity embeddings initialized from Qwen2.5-7B embedding layer</div><div class="task-meta">1 day</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>SSE v0.1</strong> — Lightweight schema classifier (fine-tuned small encoder) mapping input text to schema ID + entity args</div><div class="task-meta">5-7 days</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>PCE v0.1</strong> — 50M weight-shared Transformer, 8 steps max. Train on schema composition tasks (multi-hop QA)</div><div class="task-meta">5-7 days</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>AGH v0.1</strong> — 100M decoder OR template-based generation (skip neural generation for now)</div><div class="task-meta">3-5 days</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>E2E evaluation</strong> — ALEPH Exp-13 benchmark + CommonsenseQA subset + custom implicit knowledge test</div><div class="task-meta">2 days</div></div>
+</div>
+
+<div class="milestone">
+<div class="milestone-icon">⚑</div>
+<div class="milestone-body">
+<div class="milestone-title">Milestone: Mini-URD E2E accuracy ≥ 95% on ALEPH benchmark + ≥ 70% on implicit knowledge</div>
+<div class="milestone-desc">This prototype is the POC that justifies seed funding. Demo video: "32 schemas + 500 entities = answers ALEPH can't give, in 3.4 MB."</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ═══════════════════ PHASE 2 ═══════════════════ -->
+<section>
+<h2>Phase <span>2</span> — Revenue + seed</h2>
+<div class="section-sub">August 2026 - March 2027 · Revenue target: $150K+ · Seed target: $1-5M</div>
+
+<div class="phase">
+<div class="phase-head">
+<div class="phase-id blue">Phase 2-A · Consulting revenue stream</div>
+<div class="phase-date">Aug – Dec 2026</div>
+</div>
+<div class="phase-title">$150K from LLM compression + PQC consulting</div>
+<div class="phase-desc">Two parallel revenue channels. Primary: LLM compression consulting born from arxiv paper. Secondary: PQC migration consulting from existing expertise. Both feed back into URD credibility.</div>
+
+<div class="tasks">
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>PQC bridge</strong> — Publish CRYPTREC PQC migration guide (Japanese). Wait for inbound inquiries. Target 1 engagement at $20-30K</div><div class="task-meta">Apr-Jun (bridge)</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Product A: LLM Compression Audit</strong> — Analyze client model FFN layers, report TT compressibility + estimated quality retention. $20-40K/engagement, 1-2 weeks</div><div class="task-meta">Aug onward</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Product B: Custom TT Compression</strong> — Actually compress client model, deliver ONNX/CoreML. $50-80K/engagement, 3-4 weeks</div><div class="task-meta">Sep onward</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Product C: On-Device Strategy</strong> — TT compression + competitive analysis + roadmap. $30-60K/engagement</div><div class="task-meta">Oct onward</div></div>
+</div>
+
+<div class="rev">
+<div class="rev-cell"><div class="rev-val money">$150K+</div><div class="rev-label">Target revenue by Dec 2026</div></div>
+<div class="rev-cell"><div class="rev-val">3-4</div><div class="rev-label">Engagements needed (mix of A+B+C)</div></div>
+</div>
+
+<div class="callout info">
+<strong>Sales channel:</strong> No cold outreach. Content → inbound only. arxiv paper + X thread + HF models + LocalLLaMA Reddit → consulting inquiries arrive organically. Executive Dysfunction-compatible: zero outbound sales required.
+</div>
+</div>
+
+<div class="phase">
+<div class="phase-head">
+<div class="phase-id blue">Phase 2-B · Seed fundraise</div>
+<div class="phase-date">Jan – Mar 2027</div>
+</div>
+<div class="phase-title">$1-5M seed at $10-30M valuation</div>
+<div class="phase-desc">Armed with: arxiv paper (citations + attention), Mini-URD prototype (demo), $150K revenue (traction), patent applications (IP). Target: AI-focused VCs or strategic angels.</div>
+
+<div class="tasks">
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Patent filing</strong> — File provisional patents: (1) TT-based FFN compression, (2) Schema × Binding separation, (3) Dynamic TKC re-query during generation. Japan + PCT international</div><div class="task-meta">Oct 2026</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Legal entity</strong> — Incorporate (合同会社 or KK with parental consent). Necessary for institutional fundraise. Consider Delaware C-Corp if targeting US VCs</div><div class="task-meta">Nov 2026</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Pitch deck</strong> — 12 slides: problem (LLM cost), solution (URD), proof (Ω-02 data + Mini-URD demo), market ($300B+), team, ask</div><div class="task-meta">Dec 2026</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Outreach</strong> — Target: Sequoia, a16z AI fund, Khosla Ventures, Lux Capital, UTEC (Japan), ANRI, East Ventures. Also strategic: Apple M&amp;A exploratory, NVIDIA Inception</div><div class="task-meta">Jan 2027</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Close</strong> — SAFE or priced equity round. Use competing term sheets for leverage</div><div class="task-meta">Feb-Mar 2027</div></div>
+</div>
+
+<div class="callout">
+<strong>Age risk:</strong> 17 at time of fundraise. Mitigations: (1) Japanese law allows minors to operate businesses with parental consent, (2) Delaware C-Corp has no age restriction for directors, (3) Vitalik Buterin raised for Ethereum at 19 — precedent exists. The paper + prototype + revenue speak louder than age.
+</div>
+</div>
+</section>
+
+<!-- ═══════════════════ PHASE 3 ═══════════════════ -->
+<section>
+<h2>Phase <span>3</span> — Full-scale build</h2>
+<div class="section-sub">Q2 2027 - Q2 2028 · Budget: $2-4M · Compute: A100×8 cluster</div>
+
+<div class="phase">
+<div class="phase-head">
+<div class="phase-id purple">Phase 3-A · Schema Discovery at scale</div>
+<div class="phase-date">Apr – Aug 2027</div>
+</div>
+<div class="phase-title">32 → 8,192 schemas from 1T-class teacher</div>
+
+<div class="tasks">
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Teacher access</strong> — API access to Opus-class model (Anthropic API) OR open-weight 70B+ model on own cluster</div><div class="task-meta">$50-200K API / $100K compute</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Large-scale activation collection</strong> — Process 1M+ diverse texts through teacher, extract FFN activations across all layers</div><div class="task-meta">~200 H100-days</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Spectral clustering</strong> — Cluster activations into 8,192 schema types using hierarchical approach (coarse → fine)</div><div class="task-meta">~50 H100-days</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>TT core initialization</strong> — TT-SVD + gradient refinement for each schema's I/O mapping</div><div class="task-meta">~200 H100-days</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Binding Store construction</strong> — Extract 500K entity embeddings from teacher, hash-index</div><div class="task-meta">~50 H100-days</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Residual Field training</strong> — Base MLP + 256-region LoRA bank, trained on residuals (teacher output − schema output)</div><div class="task-meta">~100 H100-days</div></div>
+</div>
+
+<div class="stats" style="grid-template-columns:repeat(4,1fr)">
+<div class="stat"><div class="stat-val">~600</div><div class="stat-label">H100-days (Stage 3-A)</div></div>
+<div class="stat"><div class="stat-val">~$1.8M</div><div class="stat-label">Compute cost estimate</div></div>
+<div class="stat"><div class="stat-val">8,192</div><div class="stat-label">Schemas target</div></div>
+<div class="stat"><div class="stat-val">500K</div><div class="stat-label">Entities target</div></div>
+</div>
+</div>
+
+<div class="phase">
+<div class="phase-head">
+<div class="phase-id purple">Phase 3-B · Joint optimization</div>
+<div class="phase-date">Sep – Dec 2027</div>
+</div>
+<div class="phase-title">End-to-end SSE + TKC + PCE + AGH training</div>
+
+<div class="tasks">
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>SSE training</strong> — Full Mamba-2 encoder (400M) with hierarchical schema classifier on labeled schema data</div><div class="task-meta">~100 H100-days</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>PCE training</strong> — 600M weight-shared Transformer. Train on schema composition chains extracted from teacher CoT outputs</div><div class="task-meta">~200 H100-days</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>AGH training</strong> — 800M decoder. Cross-entropy on teacher output tokens, conditioned on PCE reasoning vectors</div><div class="task-meta">~200 H100-days</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>E2E fine-tune</strong> — Joint loss: L_gen + α·L_halt + γ·L_schema + δ·L_rf. TT cores also updated</div><div class="task-meta">~100 H100-days</div></div>
+</div>
+</div>
+
+<div class="phase">
+<div class="phase-head">
+<div class="phase-id purple">Phase 3-C · Self-play + alignment</div>
+<div class="phase-date">Jan – Apr 2028</div>
+</div>
+<div class="phase-title">Surpass the teacher via self-play refinement</div>
+
+<div class="tasks">
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Self-play training</strong> — PCE explores reasoning trajectories on math/logic/code problems. REINFORCE on verified correct answers</div><div class="task-meta">~300 H100-days</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>RLHF / Constitutional AI</strong> — Standard alignment pipeline. Human preference data + reward model</div><div class="task-meta">~200 H100-days</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Benchmark sweep</strong> — MMLU, GSM8K, HumanEval, CommonsenseQA, ARC, HellaSwag, TruthfulQA. Compare vs Opus 4.6, GPT-4o, Llama 3 70B</div><div class="task-meta">1 week</div></div>
+</div>
+
+<div class="milestone">
+<div class="milestone-icon">⚑</div>
+<div class="milestone-body">
+<div class="milestone-title">Gate: URD v1.0 benchmarks ≥ 80% of Opus 4.6 across all categories, running in ≤ 6 GB at 50+ tok/s</div>
+<div class="milestone-desc">This is the moment the world pays attention. If this gate passes, acquisition interest becomes inevitable. If benchmarks land at 60-70% of Opus, still commercially viable but exit valuation drops to $3-8B range.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ═══════════════════ PHASE 4 ═══════════════════ -->
+<section>
+<h2>Phase <span>4</span> — Productization</h2>
+<div class="section-sub">Q3 2028 - Q2 2029 · Series A: $20-50M · Team: 5-15 people</div>
+
+<div class="phase">
+<div class="phase-head">
+<div class="phase-id red">Phase 4-A · Commercial readiness</div>
+<div class="phase-date">Jul 2028 – Feb 2029</div>
+</div>
+<div class="phase-title">From research prototype to deployable system</div>
+
+<div class="tasks">
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Inference engine</strong> — Custom C++/Metal/CUDA runtime optimized for TT contraction. CoreML export for Apple devices, ONNX for Android/Windows</div><div class="task-meta">3-4 months</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>AGH quality push</strong> — Scale AGH to 1.5-3B if 800M is insufficient. Or: speculative decoding, TKC-guided sampling, quality-aware generation</div><div class="task-meta">2-3 months</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Multi-modal extension</strong> — Visual encoder (SigLIP) → SSE adapter. Schemas shared across modalities. Image understanding in same 6GB budget</div><div class="task-meta">3 months</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Real-time knowledge update pipeline</strong> — BS dynamic expansion + incremental TT fine-tune + new schema creation automation</div><div class="task-meta">2 months</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Safety + red-teaming</strong> — Constitutional AI pass, jailbreak resistance, bias evaluation. Necessary for enterprise/defense sales</div><div class="task-meta">Ongoing</div></div>
+</div>
+</div>
+
+<div class="phase">
+<div class="phase-head">
+<div class="phase-id red">Phase 4-B · Patent portfolio + IP fortress</div>
+<div class="phase-date">Throughout 2028-2029</div>
+</div>
+<div class="phase-title">6+ core patents — defensive portfolio worth $2-5B alone</div>
+
+<div class="tasks">
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Patent 1</strong> — TT decomposition of LLM FFN layers for knowledge compression</div><div class="task-meta">Filed Oct 2026</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Patent 2</strong> — Schema × Binding Store separation architecture</div><div class="task-meta">Filed Oct 2026</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Patent 3</strong> — Dynamic TKC re-query during autoregressive generation</div><div class="task-meta">Filed Oct 2026</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Patent 4</strong> — Weight-shared adaptive-depth program composition</div><div class="task-meta">Filed Q2 2027</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Patent 5</strong> — Three-layer real-time knowledge update (BS/TT/Schema)</div><div class="task-meta">Filed Q3 2027</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Patent 6</strong> — Schema auto-discovery from LLM activation clustering</div><div class="task-meta">Filed Q4 2027</div></div>
+</div>
+</div>
+</section>
+
+<!-- ═══════════════════ PHASE 5 ═══════════════════ -->
+<section>
+<h2>Phase <span>5</span> — Exit</h2>
+<div class="section-sub">Q3 2029 - 2030 · Target: $10-40B acquisition or IPO @ $30-100B</div>
+
+<div class="phase">
+<div class="phase-head">
+<div class="phase-id gold">Phase 5 · Exit execution</div>
+<div class="phase-date">H2 2029 – 2030</div>
+</div>
+<div class="phase-title">Bidding war design → maximum extraction</div>
+
+<div class="tasks">
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Benchmark PR blitz</strong> — Public demo: "Opus 4.6 on iPhone at 50 tok/s." Simultaneous briefings to Apple, Google, Samsung, NVIDIA, Microsoft. Let the press cycle amplify</div><div class="task-meta">Month 1</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Defense vertical demo</strong> — Classified-environment-ready URD for DoD/JSDF. Air-gapped inference at frontier quality. Separate bidding track</div><div class="task-meta">Month 2</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Retain Goldman/Morgan Stanley</strong> — Investment bank to run formal M&amp;A process. 5-8 bidders in parallel. Structured auction with deadlines</div><div class="task-meta">Month 3</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Or: IPO preparation</strong> — If no acquisition at $15B+, IPO path. S-1 filing, roadshow. Target valuation $30-100B based on licensing revenue trajectory</div><div class="task-meta">Month 4-8</div></div>
+</div>
+
+<div class="stats" style="grid-template-columns:repeat(3,1fr)">
+<div class="stat"><div class="stat-val">$10-15B</div><div class="stat-label">Conservative (single buyer)</div></div>
+<div class="stat"><div class="stat-val" style="color:var(--ac)">$15-20B</div><div class="stat-label">Base case (multiple bidders)</div></div>
+<div class="stat"><div class="stat-val" style="color:var(--green)">$20-40B</div><div class="stat-label">Bull case (bidding war)</div></div>
+</div>
+
+<div class="callout info">
+<strong>Key insight:</strong> $20B is not the value of the technology. It's the value of <em>preventing a competitor from owning it</em>. Apple paying $20B to keep it from Google is rational if the alternative costs them $50B+ in lost market share. The auction structure is half the price.
+</div>
+</div>
+</section>
+
+<!-- ═══════════════════ RESOURCE PLAN ═══════════════════ -->
+<section>
+<h2>Resource <span>plan</span></h2>
+<div class="section-sub">Cumulative spend across all phases</div>
+
+<div class="stats" style="grid-template-columns:repeat(2,1fr)">
+<div class="stat"><div class="stat-val">$0</div><div class="stat-label">Phase 0 — Ω validation (Victus 16)</div></div>
+<div class="stat"><div class="stat-val">$200</div><div class="stat-label">Phase 1 — Paper + prototype (Colab Pro)</div></div>
+<div class="stat"><div class="stat-val">-$150K</div><div class="stat-label">Phase 2A — Consulting revenue (inflow)</div></div>
+<div class="stat"><div class="stat-val">+$1-5M</div><div class="stat-label">Phase 2B — Seed round (inflow)</div></div>
+<div class="stat"><div class="stat-val">$2-4M</div><div class="stat-label">Phase 3 — Full build (A100 cluster + team)</div></div>
+<div class="stat"><div class="stat-val">$5-15M</div><div class="stat-label">Phase 4 — Productization (Series A funds)</div></div>
+</div>
+
+<h3>Team scaling</h3>
+<div class="tasks">
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Phase 0-2: Solo.</strong> No team. No overhead. Maximum velocity.</div><div class="task-meta">1 person</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Phase 3: +2-3 researchers.</strong> ML engineer (training pipeline), systems engineer (inference runtime), research scientist (schema theory)</div><div class="task-meta">3-4 people</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Phase 4: +5-10.</strong> Add: product, DevRel, patent attorney, biz dev, 2-3 more engineers</div><div class="task-meta">8-15 people</div></div>
+<div class="task"><div class="task-check"></div><div class="task-text"><strong>Phase 5: +legal/finance.</strong> M&amp;A advisor, CFO (fractional), IR if IPO path</div><div class="task-meta">12-20 people</div></div>
+</div>
+</section>
+
+<!-- ═══════════════════ KILL CONDITIONS ═══════════════════ -->
+<section>
+<h2>Kill <span>conditions</span></h2>
+<div class="section-sub">When to abandon, pivot, or downscope</div>
+
+<div class="callout">
+<strong>KILL — Full abort:</strong> Ω-02 FAIL + all TT variants fail + LoRA dominates at every scale. The core mathematical thesis is wrong. Pivot to LoRA-based architecture (KAGUYA-like) or abandon knowledge compression entirely.
+</div>
+<div class="callout" style="border-left-color:var(--ac)">
+<strong>DOWNSCOPE — Reduce ambition:</strong> URD v1.0 benchmarks land at 50-60% of Opus (not 80%+). Still useful for on-device, but not "industry-breaking." Exit target drops to $1-5B. Consider licensing rather than acquisition.
+</div>
+<div class="callout info">
+<strong>PIVOT — Change target:</strong> If AGH quality ceiling is too low for general text, pivot URD to specialized domains: code generation (schema-friendly), math reasoning (composition-friendly), or structured data analysis. Narrower market but higher win probability.
+</div>
+<div class="callout success">
+<strong>ACCELERATE — Exceed expectations:</strong> If Ω-02 shows TT > LoRA by a wide margin AND Ω-01 shows near-perfect schema discovery, skip consulting phase, go directly to seed fundraise with POC. Save 4-6 months.
+</div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+<p>Project URD — Detailed Roadmap v0.1 — March 2026</p>
+<p style="margin-top:8px">Next action: run exp_omega2b_random_ffn.py on Victus 16</p>
+</footer>
+
+</div>
+</body>
+</html>
